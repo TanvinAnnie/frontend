@@ -25,6 +25,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { usePermission } from "@/hooks/usePermission";
 import { apiClient, parseApiError } from "@/lib/api";
 import { API_BASE_URL } from "@/lib/env";
+import { getRoleDashboardPath } from "@/lib/rbac";
 
 export default function HomePage() {
   const { user, isLoading, isAuthenticated, logout, refreshUser } = useAuth();
@@ -87,6 +88,11 @@ export default function HomePage() {
             ) : isAuthenticated && user ? (
               <>
                 <Badge variant="indigo">{user.role}</Badge>
+                <Link href={getRoleDashboardPath(user.role)}>
+                  <Button variant="primary" size="sm">
+                    Open Dashboard
+                  </Button>
+                </Link>
                 <Button
                   variant="outline"
                   size="sm"

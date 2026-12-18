@@ -13,6 +13,7 @@ import { Alert } from "@/components/common/Alert";
 import { GuestRoute } from "@/components/common/GuestRoute";
 import { loginSchema, type LoginFormValues } from "@/lib/validations/auth";
 import { parseApiError } from "@/lib/api";
+import { getRoleDashboardPath } from "@/lib/rbac";
 import { useAuth } from "@/hooks/useAuth";
 
 function LoginFormContent() {
@@ -40,8 +41,8 @@ function LoginFormContent() {
     setServerError(null);
 
     try {
-      await login(values);
-      router.replace("/");
+      const loggedInUser = await login(values);
+      router.replace(getRoleDashboardPath(loggedInUser.role));
     } catch (error) {
       const parsed = parseApiError(error);
       setServerError(parsed.message);

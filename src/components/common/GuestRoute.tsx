@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { getRoleDashboardPath } from "@/lib/rbac";
 import { Spinner } from "@/components/common/Spinner";
 
 interface GuestRouteProps {
@@ -10,15 +11,15 @@ interface GuestRouteProps {
   redirectTo?: string;
 }
 
-export function GuestRoute({ children, redirectTo = "/" }: GuestRouteProps) {
+export function GuestRoute({ children, redirectTo }: GuestRouteProps) {
   const router = useRouter();
-  const { isLoading, isAuthenticated } = useAuth();
+  const { user, isLoading, isAuthenticated } = useAuth();
 
   React.useEffect(() => {
-    if (!isLoading && isAuthenticated) {
-      router.replace(redirectTo);
+    if (!isLoading && isAuthenticated && user) {
+      router.replace(redirectTo ?? getRoleDashboardPath(user.role));
     }
-  }, [isLoading, isAuthenticated, redirectTo, router]);
+  }, [isLoading, isAuthenticated, user, redirectTo, router]);
 
   if (isLoading) {
     return (
