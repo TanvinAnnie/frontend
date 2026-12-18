@@ -1,4 +1,5 @@
-import { ShieldCheck, Lock, Users, Layers } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck, Lock, Users, Layers, LogIn, UserPlus } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -7,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/common/Card";
 import { Badge } from "@/components/common/Badge";
+import { Button } from "@/components/common/Button";
 import { API_BASE_URL } from "@/lib/env";
 
 export default function HomePage() {
@@ -25,7 +27,21 @@ export default function HomePage() {
               <span className="ml-2 text-xs text-slate-500">v0.1.0</span>
             </div>
           </div>
-          <Badge variant="indigo">Phase 2 Foundation</Badge>
+
+          <div className="flex items-center gap-3">
+            <Link href="/login">
+              <Button variant="ghost" size="sm">
+                <LogIn className="h-4 w-4" />
+                Sign In
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button variant="primary" size="sm">
+                <UserPlus className="h-4 w-4" />
+                Register
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -38,9 +54,24 @@ export default function HomePage() {
             Authentication &amp; Role-Based Access Control
           </h1>
           <p className="mt-3 text-base text-slate-600">
-            Frontend project foundation initialized with Next.js App Router,
-            TypeScript, Tailwind CSS, and reusable SaaS UI primitives.
+            Enterprise-ready frontend for JWT authentication and fine-grained
+            role-based access control.
           </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/login">
+              <Button variant="primary" size="lg">
+                <LogIn className="h-4 w-4" />
+                Go to Login
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button variant="outline" size="lg">
+                <UserPlus className="h-4 w-4" />
+                Create Account
+              </Button>
+            </Link>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -51,12 +82,12 @@ export default function HomePage() {
               </div>
               <CardTitle>Authentication Flow</CardTitle>
               <CardDescription>
-                JWT access &amp; refresh token integration scheduled for Phase 3
-                and Phase 4.
+                Login &amp; Registration integrated with backend Zod validation
+                and JWT issuance.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Badge variant="warning">Pending Phase 3</Badge>
+              <Badge variant="success">Phase 3 Ready</Badge>
             </CardContent>
           </Card>
 
@@ -81,14 +112,13 @@ export default function HomePage() {
               <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                 <Layers className="h-5 w-5" />
               </div>
-              <CardTitle>Scalable Architecture</CardTitle>
+              <CardTitle>Session &amp; Token Refresh</CardTitle>
               <CardDescription>
-                Modular folders for components, contexts, hooks, services, and
-                types.
+                AuthContext, silent token refresh, and protected routes.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Badge variant="success">Ready</Badge>
+              <Badge variant="warning">Pending Phase 4</Badge>
             </CardContent>
           </Card>
         </div>
